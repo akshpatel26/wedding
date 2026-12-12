@@ -337,6 +337,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def same_origin(self):
         """Writes must be JSON from this site's own pages (no forms or other sites)."""
+        print('DEBUG', self.headers.get('Origin'), '|', self.headers.get('Host'), '|', self.headers.get('Sec-Fetch-Site'), '|', self.headers.get('Content-Type'), '|', os.environ.get('SITE_HOST'), flush=True)
         if (self.headers.get('Content-Type') or '').split(';')[0].strip().lower() != 'application/json':
             return False
         site = self.headers.get('Sec-Fetch-Site')
