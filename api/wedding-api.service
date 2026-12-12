@@ -1,0 +1,30 @@
+# systemd unit for the guest list API. Installed as /etc/systemd/system/wedding-api.service
+[Unit]
+Description=Disha & Mit wedding (Jepur): guest list API
+After=network.target
+
+[Service]
+User=wedding
+Group=wedding
+ExecStart=/usr/bin/python3 /opt/wedding-api/app.py serve --port 8092 --db /var/lib/wedding/guests.db
+Restart=on-failure
+RestartSec=2
+StateDirectory=wedding
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

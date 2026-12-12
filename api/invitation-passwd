@@ -1,0 +1,4 @@
+#!/bin/sh
+# Change the password for https://invitation.aiverse.ovh/admin/ (signs everyone out).
+# Installed as /usr/local/bin/invitation-passwd; run it as root on the server.
+exec runuser -u invitation -- /usr/bin/python3 /opt/invitation-api/app.py passwd --db /var/lib/invitation/guests.db "$@"

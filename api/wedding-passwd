@@ -1,0 +1,4 @@
+#!/bin/sh
+# Change the password for https://wedding.aiverse.ovh/admin/ (signs everyone out).
+# Installed as /usr/local/bin/wedding-passwd; run it as root on the server.
+exec runuser -u wedding -- /usr/bin/python3 /opt/wedding-api/app.py passwd --db /var/lib/wedding/guests.db "$@"

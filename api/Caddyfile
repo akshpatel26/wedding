@@ -1,0 +1,83 @@
+# Mit & Disha wedding invitations (3D). Installed as /etc/caddy/Caddyfile by deploy.sh --api and deploy-wedding.sh --api.
+# Two separate sites, each with its own files, guest list API and database:
+#   invitation.aiverse.ovh  site-3d/        /var/www/invitation  API 127.0.0.1:8091  /var/lib/invitation/guests.db
+#   wedding.aiverse.ovh     site-3d-jepur/  /var/www/wedding     API 127.0.0.1:8092  /var/lib/wedding/guests.db
+# invitation.aiverse.ovh is proxied by Cloudflare; wedding.aiverse.ovh points straight at this server (Caddy gets its certificate).
+invitation.aiverse.ovh {
+	root * /var/www/invitation
+	encode zstd gzip
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	handle /api/* {
+		# tell the API who the visitor really is (it limits password guesses per visitor);
+		# Cloudflare's CF-Connecting-IP is trusted only on requests that come from Cloudflare (cloudflare.com/ips)
+		@cloudflare remote_ip 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		@direct not remote_ip 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		request_header @cloudflare X-Client-IP {http.request.header.CF-Connecting-IP}
+		request_header @direct X-Client-IP {remote_host}
+		reverse_proxy 127.0.0.1:8091
+	}
+
+	handle {
+		# a guest's link, e.g. /k7m2qx, opens the invitation, which looks the name up
+		@guest path_regexp (?i)^/[2-9a-hjkmnp-z]{6}$
+		rewrite @guest /index.html
+		# the old link maker became the password-protected guest list
+		redir /links.html /admin/ permanent
+		file_server
+	}
+
+	# pages, scripts and styles are re-checked on every visit (a quick "not modified" when unchanged),
+	# so an edit can never pair a new page with yesterday's script; fonts never change; pictures keep a day
+	@fonts path /assets/fonts/*
+	header @fonts Cache-Control "public, max-age=2592000, immutable"
+	@pictures path /assets/img/*
+	header @pictures Cache-Control "public, max-age=86400"
+	@other not path /assets/fonts/* /assets/img/* /api/*
+	header @other Cache-Control "no-cache"
+}
+
+# The Jepur (bride's side) invitation: same layout as above, its own files, API and guest list.
+wedding.aiverse.ovh {
+	root * /var/www/wedding
+	encode zstd gzip
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	handle /api/* {
+		# tell the API who the visitor really is (it limits password guesses per visitor);
+		# Cloudflare's CF-Connecting-IP is trusted only on requests that come from Cloudflare (cloudflare.com/ips)
+		@cloudflare remote_ip 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		@direct not remote_ip 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+		request_header @cloudflare X-Client-IP {http.request.header.CF-Connecting-IP}
+		request_header @direct X-Client-IP {remote_host}
+		reverse_proxy 127.0.0.1:8092
+	}
+
+	handle {
+		# a guest's link, e.g. /k7m2qx, opens the invitation, which looks the name up
+		@guest path_regexp (?i)^/[2-9a-hjkmnp-z]{6}$
+		rewrite @guest /index.html
+		file_server
+	}
+
+	# pages, scripts and styles are re-checked on every visit (a quick "not modified" when unchanged),
+	# so an edit can never pair a new page with yesterday's script; fonts never change; pictures keep a day
+	@fonts path /assets/fonts/*
+	header @fonts Cache-Control "public, max-age=2592000, immutable"
+	@pictures path /assets/img/*
+	header @pictures Cache-Control "public, max-age=86400"
+	@other not path /assets/fonts/* /assets/img/* /api/*
+	header @other Cache-Control "no-cache"
+}

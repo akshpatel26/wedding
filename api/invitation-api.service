@@ -1,0 +1,30 @@
+# systemd unit for the guest list API. Installed as /etc/systemd/system/invitation-api.service
+[Unit]
+Description=Mit & Disha invitation: guest list API
+After=network.target
+
+[Service]
+User=invitation
+Group=invitation
+ExecStart=/usr/bin/python3 /opt/invitation-api/app.py serve --port 8091 --db /var/lib/invitation/guests.db
+Restart=on-failure
+RestartSec=2
+StateDirectory=invitation
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
