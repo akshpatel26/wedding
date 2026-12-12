@@ -27,6 +27,9 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+import os
+import mimetypes
+
 
 ALPHABET = '23456789abcdefghjkmnpqrstuvwxyz'   # no 0/o or 1/i/l, so a link can be read out over the phone
 ID_LEN = 6
@@ -340,7 +343,8 @@ class Handler(BaseHTTPRequestHandler):
         if site and site not in ('same-origin', 'none'):
             return False
         origin = self.headers.get('Origin')
-        return not origin or urlsplit(origin).netloc == self.headers.get('Host')
+        allowed = {self.headers.get('Host'), os.environ.get('SITE_HOST')}
+        return not origin or urlsplit(origin).netloc in allowed
 
     def cookie_name(self):
         return 'invadmin' if self.server.dev else '__Host-invadmin'
