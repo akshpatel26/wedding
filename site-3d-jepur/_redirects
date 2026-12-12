@@ -1,2 +1,2 @@
-/api/*  https://wedding-rizi.onrender.com/api/:splat  200!
+/api/*  https://wedding-2-i5ic.onrender.com/api/:splat  200!
 /:id    /index.html  200
