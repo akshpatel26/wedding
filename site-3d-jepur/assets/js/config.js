@@ -10,7 +10,7 @@ window.INVITE = {
 
   // The address you host this on, e.g. 'https://invite.example.com/'.
   // Added to the "Add to calendar" notes. Leave '' to skip.
-  siteUrl: 'https://wedding.aiverse.ovh/',
+   siteUrl: 'https://wedding-2-i5ic.onrender.com/',
 
   // The flip clock runs to this moment (Hast Melap, 10:30 AM IST).
   muhurat: '2027-02-12T10:30:00+05:30',
