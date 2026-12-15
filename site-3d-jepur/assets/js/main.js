@@ -53,11 +53,15 @@
     const who = $('#rsvpName');
     if (who && !who.value) who.value = guest;
   };
-  const lookUp = () => !guestId ? Promise.resolve() :
-    fetch('/api/guest/' + guestId, { cache: 'no-store', credentials: 'same-origin' })
-      .then(r => (r.ok ? r.json() : null))
-      .then(d => { if (d && d.name) setGuest(d.name); })
-      .catch(() => { /* offline or unknown link: the invitation still works, just without a name */ });
+  const lookUp = () => {
+    const to = new URLSearchParams(location.search).get('to');
+    if (to) { setGuest(to); return Promise.resolve(); }
+    return !guestId ? Promise.resolve() :
+      fetch('/api/guest/' + guestId, { cache: 'no-store', credentials: 'same-origin' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => { if (d && d.name) setGuest(d.name); })
+        .catch(() => {});
+  };
 
   /* ---------- the loader: every picture, font and the guest's name, before the envelope appears ---------- */
   const loader = $('#loader');
