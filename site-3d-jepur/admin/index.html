@@ -3,80 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guest list · Disha &amp; Mit</title>
+<title>Guest list · Fenil &amp; Krimi</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#14080b">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<link rel="stylesheet" href="../assets/css/admin.css?v=78b77083">
+<link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body>
-
-<svg class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9.5L5 20.6V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M7.5 9.5h9M7.5 12.5h5.5"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
-  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="m10 16-4-4 4-4M6 12h10"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
-</svg>
 
 <main class="wrap">
   <header class="top">
     <a class="brand" href="../" target="_blank" rel="noopener" title="Open the invitation">
       <img src="../assets/img/favicon.svg" alt="" width="34" height="34">
-      <span><b>Disha &amp; Mit</b><small>Guest list</small></span>
+      <span><b>Fenil &amp; Krimi</b><small>Guest list</small></span>
     </a>
-    <button class="ghost" id="outBtn" type="button" hidden><svg class="ico"><use href="#i-out"/></svg> Sign out</button>
   </header>
 
-  <p class="wait" id="wait">Opening the guest list…</p>
-
-  <!-- signed out -->
-  <section class="login" id="login" hidden>
-    <h1>Guest <em>list</em></h1>
-    <p class="sub">Sign in to add guests and send each one their own invitation link.</p>
-    <form class="card" id="loginForm">
-      <label for="pw">Password</label>
-      <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
-      <button class="btn" type="submit"><svg class="ico"><use href="#i-lock"/></svg> <span>Sign in</span></button>
-      <p class="err" id="loginErr" role="alert"></p>
-    </form>
-  </section>
-
-  <!-- signed in -->
-  <section class="app" id="app" hidden>
+  <section class="app">
     <h1>Guest <em>list</em></h1>
     <p class="stats" id="stats"></p>
 
+    <div class="card">
+      <label for="base">Website address (jya site online hoy)</label>
+      <input id="base" type="url" placeholder="https://tamari-site.netlify.app/" spellcheck="false" autocapitalize="off">
+      <small>Link aa address thi banse. Local test mate <code>http://127.0.0.1:8091/</code> rakhi shako.</small>
+    </div>
+
     <form class="card" id="addForm">
       <label for="names">Add guests</label>
-      <textarea id="names" rows="3" placeholder="Rahul Patel&#10;Asha &amp; family" spellcheck="false"></textarea>
-      <small>One name per line, written the way it should appear on the envelope (up to 40 letters). Each gets its own link.</small>
+      <textarea id="names" rows="4" placeholder="Rahul Patel&#10;Asha &amp; family" spellcheck="false"></textarea>
+      <small>Darek naam alag line ma (40 akshar sudhi). Darek ne potano link banse.</small>
       <button class="btn" type="submit"><span>Add</span></button>
-      <p class="err" id="addErr" role="alert"></p>
     </form>
 
     <details class="card msg">
       <summary>Message sent with each link</summary>
       <textarea id="msg" rows="4"></textarea>
-      <small><code>{name}</code> and <code>{link}</code> are filled in for each guest. Saved on this phone or computer.</small>
+      <small><code>{name}</code> ane <code>{link}</code> automatic bharay che.</small>
     </details>
 
     <div class="find">
-      <svg class="ico"><use href="#i-search"/></svg>
       <input id="q" type="search" placeholder="Search names" aria-label="Search names" autocomplete="off">
     </div>
     <ol class="list" id="list"></ol>
+
+    <p><button class="chip" id="copyAll" type="button">Copy all links</button></p>
   </section>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="../assets/js/admin.js?v=cb883d5e"></script>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  };
+  const K = { guests: 'fk.guests.v1', msg: 'fk.msg.v1', base: 'fk.base.v1' };
+  const DEFAULT_MSG = "Hi {name}! 🌼 We're getting married on 11–12 February 2027 and it wouldn't be the same without you. Here's your invitation: {link}";
+
+  const list = $('#list'), stats = $('#stats'), q = $('#q'), msg = $('#msg'), base = $('#base'), names = $('#names'), toast = $('#toast');
+  let guests = [];
+  try { guests = JSON.parse(store.get(K.guests) || '[]'); } catch (e) { guests = []; }
+  const save = () => store.set(K.guests, JSON.stringify(guests));
+
+  const say = t => { toast.textContent = t; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 1900); };
+  const clean = s => Array.from(String(s).replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim()).slice(0, 40).join('');
+
+  base.value = store.get(K.base) || (location.protocol.startsWith('http') ? location.origin + '/' : '');
+  msg.value = store.get(K.msg) || DEFAULT_MSG;
+
+  const root = () => { let b = base.value.trim(); if (b && !b.endsWith('/')) b += '/'; return b; };
+  const linkFor = g => root() + '?to=' + encodeURIComponent(g.name);
+  const message = g => {
+    const tpl = msg.value.trim() || DEFAULT_MSG, link = linkFor(g);
+    const text = tpl.split('{name}').join(g.name).split('{link}').join(link);
+    return tpl.includes('{link}') ? text : text + ' ' + link;
+  };
+  const copy = async (text, done) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;top:0;opacity:0';
+      document.body.append(t); t.select();
+      try { document.execCommand('copy'); } catch (err) { /* nothing more to try */ }
+      t.remove();
+    }
+    say(done);
+  };
+  const chip = (label, onclick, cls = '') => { const b = el('button', 'chip ' + cls, label); b.type = 'button'; b.addEventListener('click', onclick); return b; };
+
+  const row = g => {
+    const li = el('li', 'g');
+    const head = el('div', 'g__head');
+    head.append(el('p', 'g__name', g.name));
+    const link = linkFor(g), a = el('a', 'g__link', link.replace(/^https?:\/\//, ''));
+    a.href = link; a.target = '_blank'; a.rel = 'noopener';
+    const btns = el('div', 'g__btns');
+    const wa = el('a', 'chip chip--gold', 'WhatsApp');
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(message(g)); wa.target = '_blank'; wa.rel = 'noopener';
+    btns.append(
+      wa,
+      chip('Copy link', () => copy(link, 'Link copied')),
+      chip('Edit', () => {
+        const n = clean(prompt('Name on the invitation', g.name) || '');
+        if (n) { g.name = n; save(); render(); say('Saved. Navo link copy karjo.'); }
+      }),
+      chip('Delete', () => { if (confirm('Delete ' + g.name + '?')) { guests = guests.filter(x => x.id !== g.id); save(); render(); } }, 'chip--del')
+    );
+    li.append(head, a, btns);
+    return li;
+  };
+
+  const render = () => {
+    const term = q.value.trim().toLowerCase();
+    const shown = term ? guests.filter(g => g.name.toLowerCase().includes(term)) : guests;
+    stats.textContent = guests.length ? guests.length + (guests.length === 1 ? ' guest' : ' guests') : 'No one on the list yet.';
+    list.replaceChildren(...shown.map(row));
+    if (!shown.length) list.append(el('li', 'empty', guests.length ? 'No match.' : 'Add the first name above.'));
+  };
+
+  $('#addForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const add = names.value.split(/\r?\n/).map(clean).filter(Boolean);
+    if (!add.length) { say('Type a name first.'); return; }
+    add.forEach(n => guests.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n }));
+    save(); names.value = ''; q.value = ''; render();
+    say(add.length + (add.length === 1 ? ' guest added' : ' guests added'));
+  });
+  names.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#addForm').requestSubmit(); });
+  base.addEventListener('input', () => { store.set(K.base, base.value); render(); });
+  msg.addEventListener('input', () => { store.set(K.msg, msg.value); render(); });
+  q.addEventListener('input', render);
+  $('#copyAll').addEventListener('click', () => copy(guests.map(g => g.name + ' - ' + linkFor(g)).join('\n'), 'All links copied'));
+  render();
+})();
+</script>
 </body>
 </html>
